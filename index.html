@@ -27,6 +27,8 @@
     "@type": "Restaurant",
     "name": "Espetinho Apólo",
     "url": "https://fagundesnfc.github.io/espetinho-apolo/",
+    "logo": "https://fagundesnfc.github.io/espetinho-apolo/logo.png",
+    "image": "https://fagundesnfc.github.io/espetinho-apolo/og.png",
     "telephone": "+55-11-98731-5071",
     "servesCuisine": ["Brasileira", "Comida caseira", "Churrasco"],
     "priceRange": "$",
@@ -48,6 +50,7 @@
   }
   </script>
 
+  <link rel="preload" as="image" href="logo.webp" type="image/webp" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
@@ -117,18 +120,10 @@
       content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
       background: repeating-linear-gradient(90deg, var(--vermelho) 0 14px, var(--amarelo) 14px 28px);
     }
-    .marca { display: flex; align-items: center; gap: 12px; }
-    .marca-icone {
-      width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0;
-      display: grid; place-items: center; font-size: 30px;
-      background: var(--vermelho); box-shadow: inset 0 -4px 0 rgba(0,0,0,.25);
-    }
-    .marca h1 {
-      margin: 0; font-family: var(--titulo); font-weight: 400;
-      font-size: clamp(2rem, 9vw, 3.4rem); line-height: .95; letter-spacing: .5px;
-      color: var(--amarelo); text-transform: uppercase;
-    }
-    .marca p { margin: 2px 0 0; color: var(--cinza); font-size: .85rem; font-weight: 600; }
+    .marca { text-align: center; }
+    .marca h1 { margin: 0; line-height: 0; }
+    .marca img { width: auto; height: auto; max-width: 100%; max-height: 150px; margin: 0 auto; filter: drop-shadow(0 6px 18px rgba(0,0,0,.6)); }
+    .marca p { margin: 4px 0 0; color: var(--cinza); font-size: .85rem; font-weight: 600; }
 
     .info {
       margin-top: 14px; display: grid; gap: 10px;
@@ -270,7 +265,7 @@
     }
     @media (min-width: 900px) {
       .topo { padding: 28px 0 36px; }
-      .marca-icone { width: 72px; height: 72px; font-size: 40px; }
+      .marca img { max-height: 220px; }
       .info { grid-template-columns: 1.2fr 1fr; gap: 14px; padding: 20px; }
       .info > .status-linha, .info > .endereco-curto { grid-column: 1 / -1; }
       .cards { grid-template-columns: repeat(3, 1fr); }
@@ -291,12 +286,13 @@
   <header class="topo">
     <div class="container">
       <div class="marca">
-        <!-- Troque por <img src="logo.png" alt="Espetinho Apólo"> quando tiver o logo -->
-        <div class="marca-icone" aria-hidden="true">🍢</div>
-        <div>
-          <h1>Espetinho Apólo</h1>
-          <p>Comida caseira • Self-service • Espetinho</p>
-        </div>
+        <h1>
+          <picture>
+            <source srcset="logo.webp" type="image/webp" />
+            <img src="logo.png" alt="Espetinho Apólo" width="800" height="403" fetchpriority="high" />
+          </picture>
+        </h1>
+        <p>Comida caseira • Self-service • Espetinho</p>
       </div>
 
       <div class="info">
