@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Espetinho Apólo | Restaurante e self-service em Cidade São Mateus – SP</title>
+  <meta name="description" content="Espetinho Apólo: comida caseira, prato do dia, refeições e espetinho em Cidade São Mateus – SP. Aberto de segunda a sábado, das 11h às 15h30. Peça pelo WhatsApp (11) 98731-5071." />
+  <meta name="theme-color" content="#0d0d0d" />
+  <link rel="canonical" href="https://fagundesnfc.github.io/espetinho-apolo/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8D%A2%3C/text%3E%3C/svg%3E" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Espetinho Apólo" />
+  <meta property="og:title" content="Espetinho Apólo | Restaurante e self-service em Cidade São Mateus – SP" />
+  <meta property="og:description" content="Comida caseira de verdade: prato do dia, refeições e espetinho. Segunda a sábado, 11h às 15h30. Peça pelo WhatsApp!" />
+  <meta property="og:url" content="https://fagundesnfc.github.io/espetinho-apolo/" />
+  <meta property="og:image" content="https://fagundesnfc.github.io/espetinho-apolo/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Espetinho Apólo",
+    "url": "https://fagundesnfc.github.io/espetinho-apolo/",
+    "telephone": "+55-11-98731-5071",
+    "servesCuisine": ["Brasileira", "Comida caseira", "Churrasco"],
+    "priceRange": "$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "R. Prof. Brasílio Barni",
+      "addressLocality": "São Paulo",
+      "addressRegion": "SP",
+      "postalCode": "03959-050",
+      "addressCountry": "BR"
+    },
+    "hasMap": "https://maps.app.goo.gl/ocoM5oJrR5MbsgRc7",
+    "openingHoursSpecification": [{
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "11:00",
+      "closes": "15:30"
+    }]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --preto: #0d0d0d;
+      --preto-2: #171717;
+      --preto-3: #222;
+      --vermelho: #d62828;
+      --vermelho-escuro: #a81d1d;
+      --amarelo: #ffc72c;
+      --branco: #fff;
+      --cinza: #b9b9b9;
+      --verde-wpp: #25d366;
+      --raio: 16px;
+      --titulo: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--preto);
+      color: var(--branco);
+      line-height: 1.5;
+    }
+    a { color: inherit; }
+    img { max-width: 100%; display: block; }
+    .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .pular { position: absolute; left: -999px; top: 8px; background: var(--amarelo); color: var(--preto); padding: 8px 14px; border-radius: 999px; z-index: 100; font-weight: 800; }
+    .pular:focus { left: 8px; }
+    :focus-visible { outline: 3px solid var(--amarelo); outline-offset: 2px; }
+
+    /* ---------- Botões ---------- */
+    .btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 10px 16px;
+      border-radius: 12px; border: 0;
+      font: 800 0.95rem/1.15 'Inter', sans-serif;
+      text-decoration: none; text-align: center; cursor: pointer;
+      transition: transform .12s ease, filter .12s ease, background .12s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn:hover { filter: brightness(1.08); }
+    .btn svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .btn-vermelho { background: var(--vermelho); color: var(--branco); box-shadow: 0 6px 0 var(--vermelho-escuro); }
+    .btn-vermelho:active { box-shadow: 0 2px 0 var(--vermelho-escuro); transform: translateY(4px); }
+    .btn-amarelo { background: var(--amarelo); color: var(--preto); }
+    .btn-contorno { background: transparent; color: var(--branco); border: 2px solid #3a3a3a; }
+    .btn-contorno:hover { border-color: var(--amarelo); }
+    .btn-grande { min-height: 60px; font-size: 1.1rem; border-radius: 14px; }
+    .btn-grande small { display: block; font-weight: 600; font-size: .78rem; opacity: .9; }
+
+    /* ---------- Topo ---------- */
+    .topo {
+      position: relative; overflow: hidden;
+      padding: 14px 0 20px;
+      background:
+        radial-gradient(circle at 110% -10%, rgba(214,40,40,.45), transparent 45%),
+        radial-gradient(circle at -20% 110%, rgba(255,199,44,.14), transparent 40%),
+        var(--preto);
+    }
+    .topo::after { /* faixa xadrez estilo toalha */
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+      background: repeating-linear-gradient(90deg, var(--vermelho) 0 14px, var(--amarelo) 14px 28px);
+    }
+    .marca { display: flex; align-items: center; gap: 12px; }
+    .marca-icone {
+      width: 54px; height: 54px; border-radius: 14px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 30px;
+      background: var(--vermelho); box-shadow: inset 0 -4px 0 rgba(0,0,0,.25);
+    }
+    .marca h1 {
+      margin: 0; font-family: var(--titulo); font-weight: 400;
+      font-size: clamp(2rem, 9vw, 3.4rem); line-height: .95; letter-spacing: .5px;
+      color: var(--amarelo); text-transform: uppercase;
+    }
+    .marca p { margin: 2px 0 0; color: var(--cinza); font-size: .85rem; font-weight: 600; }
+
+    .info {
+      margin-top: 14px; display: grid; gap: 10px;
+      background: var(--preto-2); border: 1px solid #2a2a2a; border-radius: 20px; padding: 14px;
+    }
+    .status-linha { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px; border-radius: 999px; font-weight: 800; font-size: .9rem;
+      background: #333; color: var(--branco);
+    }
+    .status .ponto { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+    .status.aberto { background: rgba(37,211,102,.15); color: #4ee38a; }
+    .status.aberto .ponto { animation: pulso 1.6s infinite; }
+    .status.fechado { background: rgba(214,40,40,.18); color: #ff6b6b; }
+    @keyframes pulso { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+    .horario { font-size: .88rem; color: var(--cinza); }
+    .horario strong { color: var(--branco); }
+
+    .grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grade-2 .btn { font-size: .88rem; min-height: 50px; padding: 8px 10px; }
+
+    .pix {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;
+      background: #1f1a0a; border: 1px dashed var(--amarelo); border-radius: 14px; padding: 10px 12px;
+    }
+    .pix-rotulo { font-size: .72rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--amarelo); }
+    .pix-chave { font-weight: 800; font-size: .92rem; word-break: break-all; }
+    .pix-titular { font-size: .76rem; color: var(--cinza); }
+    .pix .btn { min-height: 46px; font-size: .82rem; padding: 8px 12px; }
+    .pix .btn.ok { background: var(--verde-wpp); color: var(--preto); }
+
+    .endereco-curto { display: flex; align-items: center; gap: 6px; justify-content: center; font-size: .85rem; color: var(--cinza); margin: 0; }
+
+    /* ---------- Seções ---------- */
+    section { padding: 56px 0; }
+    .secao-alt { background: var(--preto-2); }
+    .eyebrow { display: inline-block; font-weight: 800; font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--vermelho); margin-bottom: 4px; }
+    .titulo {
+      margin: 0 0 8px; font-family: var(--titulo); font-weight: 400; text-transform: uppercase;
+      font-size: clamp(1.9rem, 7vw, 3rem); line-height: 1; color: var(--amarelo); letter-spacing: .5px;
+    }
+    .subtitulo { margin: 0 0 24px; color: var(--cinza); }
+
+    /* Prato do dia */
+    .destaque {
+      position: relative; overflow: hidden;
+      display: grid; gap: 16px;
+      background: linear-gradient(135deg, var(--vermelho), var(--vermelho-escuro));
+      border-radius: 24px; padding: 22px;
+      box-shadow: 0 16px 40px rgba(214,40,40,.25);
+    }
+    .destaque .foto { /* espaço reservado para foto */
+      aspect-ratio: 4/3; border-radius: 16px; display: grid; place-items: center;
+      font-size: clamp(64px, 18vw, 110px);
+      background: rgba(0,0,0,.22) repeating-linear-gradient(45deg, transparent 0 18px, rgba(255,255,255,.04) 18px 36px);
+    }
+    .destaque .selo { display: inline-block; background: var(--amarelo); color: var(--preto); font-weight: 800; font-size: .78rem; text-transform: uppercase; letter-spacing: 1px; padding: 4px 10px; border-radius: 999px; }
+    .destaque h3 { margin: 10px 0 4px; font-family: var(--titulo); font-weight: 400; font-size: clamp(2rem, 9vw, 3.2rem); line-height: 1; text-transform: uppercase; }
+    .destaque p { margin: 0 0 16px; font-size: 1.02rem; }
+    .destaque .btn { background: var(--preto); color: var(--branco); }
+
+    .semana { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+    .semana li {
+      display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center;
+      background: var(--preto-3); border-radius: 14px; padding: 12px 14px; border: 2px solid transparent;
+    }
+    .semana li.hoje { border-color: var(--amarelo); }
+    .semana .emoji { font-size: 30px; text-align: center; }
+    .semana .dia { font-weight: 800; color: var(--amarelo); font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; }
+    .semana .dia .tag { margin-left: 6px; background: var(--amarelo); color: var(--preto); border-radius: 999px; padding: 1px 8px; font-size: .68rem; }
+    .semana .prato { font-weight: 800; font-size: 1.05rem; }
+    .semana .desc { color: var(--cinza); font-size: .88rem; }
+
+    /* Refeições */
+    .cards { display: grid; gap: 14px; grid-template-columns: 1fr; }
+    .card {
+      display: flex; flex-direction: column;
+      background: var(--preto-3); border-radius: var(--raio); overflow: hidden; border: 1px solid #2c2c2c;
+    }
+    .card .foto { /* espaço reservado para foto do prato */
+      aspect-ratio: 5/2; display: grid; place-items: center; font-size: 52px;
+      background: linear-gradient(135deg, #2b1414, #1a1a1a);
+      border-bottom: 3px solid var(--vermelho);
+    }
+    .card .corpo { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card h3 { margin: 0; font-family: var(--titulo); font-weight: 400; font-size: 1.5rem; text-transform: uppercase; color: var(--amarelo); line-height: 1.05; }
+    .card p { margin: 0 0 10px; color: var(--cinza); font-size: .92rem; flex: 1; }
+    .card .btn { background: var(--verde-wpp); color: #062b14; }
+
+    /* Avaliações */
+    .avaliacao {
+      text-align: center; border-radius: 24px; padding: 32px 20px;
+      background: var(--amarelo); color: var(--preto);
+    }
+    .avaliacao .estrelas { font-size: 2rem; letter-spacing: 4px; }
+    .avaliacao .titulo { color: var(--preto); }
+    .avaliacao p { margin: 0 auto 20px; max-width: 520px; font-weight: 600; }
+    .avaliacao .btn { max-width: 360px; margin: 0 auto; }
+
+    /* Localização */
+    .local { display: grid; gap: 16px; }
+    .local-info { background: var(--preto-3); border-radius: 20px; padding: 20px; display: grid; gap: 14px; align-content: start; }
+    .local-info h3 { margin: 0; font-size: 1rem; color: var(--amarelo); text-transform: uppercase; letter-spacing: 1px; }
+    .local-info p { margin: 0; }
+    .tabela-horario { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    .tabela-horario td { padding: 6px 8px; border-bottom: 1px solid #2f2f2f; }
+    .tabela-horario td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+    .tabela-horario tr.hoje td { color: var(--amarelo); font-weight: 800; }
+    .mapa { border-radius: 20px; overflow: hidden; min-height: 320px; background: var(--preto-3); }
+    .mapa iframe { width: 100%; height: 100%; min-height: 320px; border: 0; display: block; filter: grayscale(.2); }
+
+    /* Rodapé */
+    footer { background: #050505; padding: 40px 0 96px; border-top: 6px solid var(--vermelho); font-size: .92rem; }
+    .rodape { display: grid; gap: 24px; }
+    .rodape h4 { margin: 0 0 8px; color: var(--amarelo); text-transform: uppercase; font-size: .82rem; letter-spacing: 1.5px; }
+    .rodape p { margin: 0 0 4px; color: var(--cinza); }
+    .rodape a { color: var(--branco); text-decoration: none; font-weight: 600; }
+    .rodape a:hover { color: var(--amarelo); }
+    .creditos { margin-top: 28px; padding-top: 16px; border-top: 1px solid #222; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; color: #777; font-size: .8rem; }
+
+    /* WhatsApp flutuante */
+    .wpp-flutuante {
+      position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50;
+      width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center;
+      background: var(--verde-wpp); color: var(--branco); box-shadow: 0 8px 24px rgba(0,0,0,.45);
+      transition: transform .15s;
+    }
+    .wpp-flutuante:hover { transform: scale(1.07); }
+    .wpp-flutuante svg { width: 32px; height: 32px; }
+
+    /* ---------- Telas maiores ---------- */
+    @media (min-width: 640px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .card .foto { aspect-ratio: 16/9; }
+      .semana { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+      .semana li { grid-template-columns: 1fr; text-align: center; }
+      .rodape { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .topo { padding: 28px 0 36px; }
+      .marca-icone { width: 72px; height: 72px; font-size: 40px; }
+      .info { grid-template-columns: 1.2fr 1fr; gap: 14px; padding: 20px; }
+      .info > .status-linha, .info > .endereco-curto { grid-column: 1 / -1; }
+      .cards { grid-template-columns: repeat(3, 1fr); }
+      .destaque { grid-template-columns: 1fr 1.1fr; align-items: center; padding: 32px; }
+      .local { grid-template-columns: .9fr 1.1fr; }
+      .rodape { grid-template-columns: repeat(4, 1fr); }
+      section { padding: 80px 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===================== TOPO: INFORMAÇÕES PRINCIPAIS ===================== -->
+  <header class="topo">
+    <div class="container">
+      <div class="marca">
+        <!-- Troque por <img src="logo.png" alt="Espetinho Apólo"> quando tiver o logo -->
+        <div class="marca-icone" aria-hidden="true">🍢</div>
+        <div>
+          <h1>Espetinho Apólo</h1>
+          <p>Comida caseira • Self-service • Espetinho</p>
+        </div>
+      </div>
+
+      <div class="info">
+        <div class="status-linha">
+          <span class="status" id="status" aria-live="polite"><span class="ponto" aria-hidden="true"></span><span id="status-texto">Verificando…</span></span>
+          <span class="horario"><strong>Seg a sáb</strong>, 11h às 15h30 · Dom fechado</span>
+        </div>
+
+        <div style="display:grid; gap:10px">
+          <a class="btn btn-vermelho btn-grande" id="wpp-principal" target="_blank" rel="noopener" href="https://wa.me/5511987315071?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20pedido">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wpp"/></svg>
+            <span>Pedir no WhatsApp<small>(11) 98731-5071</small></span>
+          </a>
+          <a class="btn btn-contorno" target="_blank" rel="noopener" href="https://wa.me/5511952893343?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20pedido">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wpp"/></svg>
+            WhatsApp 2 · (11) 95289-3343
+          </a>
+        </div>
+
+        <div style="display:grid; gap:10px">
+          <div class="pix">
+            <div>
+              <div class="pix-rotulo">Pix · chave e-mail</div>
+              <div class="pix-chave" id="pix-chave">plclnegocios@gmail.com</div>
+              <div class="pix-titular">Ivete de Castro Lima (Espetinho)</div>
+            </div>
+            <button class="btn btn-amarelo" type="button" data-copiar-pix>Copiar chave Pix</button>
+          </div>
+          <div class="grade-2">
+            <a class="btn btn-contorno" target="_blank" rel="noopener" href="https://maps.app.goo.gl/ocoM5oJrR5MbsgRc7">📍 Como chegar</a>
+            <a class="btn btn-contorno" target="_blank" rel="noopener" href="https://search.google.com/local/writereview?placeid=ChIJQW8ES89nzpQRzDfus0THK2Y">⭐ Avaliar no Google</a>
+          </div>
+        </div>
+
+        <p class="endereco-curto">📍 R. Prof. Brasílio Barni – Cidade São Mateus</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===================== PRATO DO DIA ===================== -->
+    <section id="prato-do-dia">
+      <div class="container">
+        <span class="eyebrow">Feito hoje, com carinho</span>
+        <h2 class="titulo">Prato do dia</h2>
+        <p class="subtitulo">Todo dia um prato diferente, com aquele tempero de casa.</p>
+
+        <div class="destaque" id="destaque">
+          <!-- Espaço para foto: troque o emoji por <img src="fotos/prato.jpg" alt="..."> -->
+          <div class="foto" id="destaque-emoji" aria-hidden="true">🍽️</div>
+          <div>
+            <span class="selo" id="destaque-selo">Hoje</span>
+            <h3 id="destaque-nome">Carregando…</h3>
+            <p id="destaque-desc"></p>
+            <a class="btn btn-grande" id="destaque-btn" target="_blank" rel="noopener" href="https://wa.me/5511987315071">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wpp"/></svg>
+              <span id="destaque-btn-texto">Pedir no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <ul class="semana" id="semana" aria-label="Cardápio da semana"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== REFEIÇÕES ===================== -->
+    <section id="refeicoes" class="secao-alt">
+      <div class="container">
+        <span class="eyebrow">Todos os dias</span>
+        <h2 class="titulo">Refeições</h2>
+        <p class="subtitulo">Pratos bem servidos, feitos na hora. Escolha o seu e peça pelo WhatsApp.</p>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <!-- ===================== AVALIAÇÕES ===================== -->
+    <section id="avaliacoes">
+      <div class="container">
+        <div class="avaliacao">
+          <div class="estrelas" aria-hidden="true">★★★★★</div>
+          <h2 class="titulo">Comeu com a gente?<br />Deixe sua avaliação</h2>
+          <p>Sua opinião ajuda o Espetinho Apólo a crescer e mostra para mais gente onde tem comida boa em Cidade São Mateus.</p>
+          <a class="btn btn-vermelho btn-grande" target="_blank" rel="noopener" href="https://search.google.com/local/writereview?placeid=ChIJQW8ES89nzpQRzDfus0THK2Y">⭐ Avaliar no Google</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LOCALIZAÇÃO ===================== -->
+    <section id="localizacao" class="secao-alt">
+      <div class="container">
+        <span class="eyebrow">Venha nos visitar</span>
+        <h2 class="titulo">Onde estamos</h2>
+        <p class="subtitulo">Pertinho de você, em Cidade São Mateus.</p>
+        <div class="local">
+          <div class="local-info">
+            <div>
+              <h3>Endereço</h3>
+              <p>R. Prof. Brasílio Barni – Cidade São Mateus<br />São Paulo – SP, 03959-050</p>
+            </div>
+            <div>
+              <h3>Horário</h3>
+              <table class="tabela-horario">
+                <caption class="sr-only">Horário de funcionamento</caption>
+                <tbody id="tabela-horario"></tbody>
+              </table>
+            </div>
+            <a class="btn btn-vermelho btn-grande" target="_blank" rel="noopener" href="https://maps.app.goo.gl/ocoM5oJrR5MbsgRc7">📍 Como chegar</a>
+          </div>
+          <div class="mapa">
+            <iframe
+              title="Mapa: Espetinho Apólo, R. Prof. Brasílio Barni – Cidade São Mateus, São Paulo – SP"
+              src="https://www.google.com/maps?q=R.+Prof.+Bras%C3%ADlio+Barni,+Cidade+S%C3%A3o+Mateus,+S%C3%A3o+Paulo+-+SP,+03959-050&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== RODAPÉ ===================== -->
+  <footer>
+    <div class="container">
+      <div class="rodape">
+        <div>
+          <h4>🍢 Espetinho Apólo</h4>
+          <p>Restaurante e self-service.<br />Comida caseira com sabor de churrasco.</p>
+        </div>
+        <div>
+          <h4>WhatsApp</h4>
+          <p><a target="_blank" rel="noopener" href="https://wa.me/5511987315071?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20pedido">(11) 98731-5071</a></p>
+          <p><a target="_blank" rel="noopener" href="https://wa.me/5511952893343">(11) 95289-3343</a></p>
+        </div>
+        <div>
+          <h4>Pix</h4>
+          <p><a href="#" data-copiar-pix>plclnegocios@gmail.com</a></p>
+          <p>Ivete de Castro Lima (Espetinho)</p>
+        </div>
+        <div>
+          <h4>Endereço e horário</h4>
+          <p>R. Prof. Brasílio Barni – Cidade São Mateus, São Paulo – SP, 03959-050</p>
+          <p>Seg a sáb, 11h às 15h30 · Dom fechado</p>
+        </div>
+      </div>
+      <div class="creditos">
+        <span>© <span id="ano">2026</span> Espetinho Apólo</span>
+        <span>Site por Fagundes NFC</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wpp-flutuante" target="_blank" rel="noopener" aria-label="Fazer pedido pelo WhatsApp"
+     href="https://wa.me/5511987315071?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20fazer%20um%20pedido">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wpp"/></svg>
+  </a>
+
+  <!-- Ícone do WhatsApp reutilizado -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ico-wpp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 0 1 9.88 9.89c0 5.45-4.44 9.88-9.89 9.88zm8.41-18.3A11.81 11.81 0 0 0 12.04 0C5.5 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.49-8.41z"/></symbol>
+  </svg>
+
+  <script>
+    (function () {
+      var WPP = '5511987315071';
+      var PIX = 'plclnegocios@gmail.com';
+      var linkWpp = function (msg) { return 'https://wa.me/' + WPP + '?text=' + encodeURIComponent(msg); };
+
+      /* ---------- Cardápio da semana (0 = domingo) ---------- */
+      var SEMANA = [
+        null,
+        { dia: 'Segunda', nome: 'Virado à paulista', emoji: '🥓', desc: 'Arroz, tutu de feijão, bisteca, ovo, banana frita, couve e linguiça' },
+        { dia: 'Terça',   nome: 'Picadinho',         emoji: '🍲', desc: 'Arroz, feijão e salada' },
+        { dia: 'Quarta',  nome: 'Feijoada',          emoji: '🫘', desc: 'A tradicional feijoada da quarta' },
+        { dia: 'Quinta',  nome: 'Macarrão',          emoji: '🍝', desc: 'Com frango assado ou frango ao molho' },
+        { dia: 'Sexta',   nome: 'Peixe',             emoji: '🐟', desc: 'Arroz, feijão, purê e salada' },
+        null
+      ];
+
+      /* ---------- Refeições (troque o emoji por uma foto quando tiver) ---------- */
+      var PRATOS = [
+        { nome: 'Contra-filé',            emoji: '🥩', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
+        { nome: 'Filé de frango',         emoji: '🍗', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
+        { nome: 'Calabresa',              emoji: '🌭', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
+        { nome: 'Bisteca',                emoji: '🍖', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
+        { nome: 'Peixe',                  emoji: '🐟', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
+        { nome: 'Omelete',                emoji: '🍳', desc: 'Arroz, feijão, batata frita e salada' },
+        { nome: 'À milanesa de carne',    emoji: '🥩', desc: 'Arroz, feijão, batata frita e salada' },
+        { nome: 'À milanesa de frango',   emoji: '🍗', desc: 'Arroz, feijão, batata frita e salada' },
+        { nome: 'À parmegiana de carne',  emoji: '🧀', desc: 'Arroz, feijão, batata frita e salada' },
+        { nome: 'À parmegiana de frango', emoji: '🧀', desc: 'Arroz, feijão, batata frita e salada' },
+        { nome: 'Picanha com fritas',     emoji: '🔥', desc: 'Arroz, feijão, batata frita, salada e farofa' },
+        { nome: 'Picanha com salada',     emoji: '🥗', desc: 'Picanha, salada e farofa' },
+        { nome: 'Massas',                 emoji: '🍝', desc: 'Lasanha, canelone ou nhoque: só a massa ou com arroz' }
+      ];
+
+      /* ---------- Horário de Brasília ---------- */
+      var ABRE = 11 * 60, FECHA = 15 * 60 + 30;
+      var MAPA_DIAS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      function agoraSP() {
+        try {
+          var p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+          var g = function (t) { for (var i = 0; i < p.length; i++) if (p[i].type === t) return p[i].value; return '0'; };
+          return { dia: MAPA_DIAS[g('weekday')], min: (+g('hour') % 24) * 60 + (+g('minute')) };
+        } catch (e) {
+          var d = new Date(Date.now() - 3 * 3600 * 1000); // UTC-3
+          return { dia: d.getUTCDay(), min: d.getUTCHours() * 60 + d.getUTCMinutes() };
+        }
+      }
+
+      function atualizarStatus() {
+        var a = agoraSP();
+        var aberto = a.dia >= 1 && a.dia <= 6 && a.min >= ABRE && a.min < FECHA;
+        var el = document.getElementById('status');
+        el.className = 'status ' + (aberto ? 'aberto' : 'fechado');
+        document.getElementById('status-texto').textContent = aberto ? 'Aberto agora' : 'Fechado agora';
+        return a;
+      }
+
+      var hoje = atualizarStatus();
+      setInterval(atualizarStatus, 60000);
+
+      /* ---------- Prato do dia ---------- */
+      var prato = SEMANA[hoje.dia];
+      var $ = function (id) { return document.getElementById(id); };
+      if (prato) {
+        $('destaque-selo').textContent = 'Hoje é ' + prato.dia.toLowerCase();
+        $('destaque-nome').textContent = prato.nome;
+        $('destaque-desc').textContent = prato.desc;
+        $('destaque-emoji').textContent = prato.emoji;
+        $('destaque-btn').href = linkWpp('Olá! Vim pelo site e gostaria de pedir o prato do dia: ' + prato.nome);
+        $('destaque-btn-texto').textContent = 'Pedir o prato do dia';
+      } else if (hoje.dia === 0) {
+        $('destaque-selo').textContent = 'Domingo';
+        $('destaque-nome').textContent = 'Fechado hoje – voltamos segunda!';
+        $('destaque-desc').textContent = 'Amanhã tem ' + SEMANA[1].nome.toLowerCase() + ': ' + SEMANA[1].desc.toLowerCase() + '.';
+        $('destaque-emoji').textContent = '😴';
+        $('destaque-btn').removeAttribute('target');
+        $('destaque-btn-texto').textContent = 'Ver cardápio da semana';
+        $('destaque-btn').setAttribute('href', '#semana');
+      } else { // sábado
+        $('destaque-selo').textContent = 'Hoje é sábado';
+        $('destaque-nome').textContent = 'Dia de refeição caprichada';
+        $('destaque-desc').textContent = 'Sábado não tem prato do dia, mas todas as nossas refeições estão saindo: picanha, parmegiana, contra-filé e muito mais.';
+        $('destaque-emoji').textContent = '🔥';
+        $('destaque-btn').href = '#refeicoes';
+        $('destaque-btn').removeAttribute('target');
+        $('destaque-btn-texto').textContent = 'Ver refeições';
+      }
+
+      /* Lista da semana */
+      var ul = $('semana');
+      for (var i = 1; i <= 5; i++) {
+        var s = SEMANA[i];
+        var li = document.createElement('li');
+        if (i === hoje.dia) li.className = 'hoje';
+        li.innerHTML = '<div class="emoji" aria-hidden="true">' + s.emoji + '</div>' +
+          '<div><div class="dia">' + s.dia + (i === hoje.dia ? '<span class="tag">Hoje</span>' : '') + '</div>' +
+          '<div class="prato">' + s.nome + '</div><div class="desc">' + s.desc + '</div></div>';
+        ul.appendChild(li);
+      }
+
+      /* Cards de refeições */
+      var cards = $('cards');
+      PRATOS.forEach(function (p) {
+        var art = document.createElement('article');
+        art.className = 'card';
+        art.innerHTML =
+          '<div class="foto" aria-hidden="true">' + p.emoji + '</div>' +
+          '<div class="corpo"><h3>' + p.nome + '</h3><p>' + p.desc + '</p>' +
+          '<a class="btn" target="_blank" rel="noopener" href="' + linkWpp('Olá! Vim pelo site e gostaria de pedir: ' + p.nome) + '">' +
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wpp"/></svg>Pedir no WhatsApp</a></div>';
+        cards.appendChild(art);
+      });
+
+      /* Tabela de horário */
+      var NOMES = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+      var tb = $('tabela-horario');
+      [1, 2, 3, 4, 5, 6, 0].forEach(function (d) {
+        var tr = document.createElement('tr');
+        if (d === hoje.dia) tr.className = 'hoje';
+        tr.innerHTML = '<td>' + NOMES[d] + (d === hoje.dia ? ' (hoje)' : '') + '</td><td>' + (d === 0 ? 'Fechado' : '11h – 15h30') + '</td>';
+        tb.appendChild(tr);
+      });
+
+      $('ano').textContent = new Date().getFullYear();
+
+      /* ---------- Copiar Pix ---------- */
+      function copiar(texto) {
+        if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(texto);
+        return new Promise(function (ok, erro) {
+          var t = document.createElement('textarea');
+          t.value = texto; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+          document.body.appendChild(t); t.select(); t.setSelectionRange(0, texto.length);
+          try { document.execCommand('copy') ? ok() : erro(); } catch (e) { erro(e); }
+          document.body.removeChild(t);
+        });
+      }
+      document.querySelectorAll('[data-copiar-pix]').forEach(function (b) {
+        var original = b.textContent;
+        b.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          copiar(PIX).then(function () {
+            b.textContent = 'Chave copiada!'; b.classList.add('ok');
+          }, function () {
+            b.textContent = PIX;
+          }).then(function () {
+            setTimeout(function () { b.textContent = original; b.classList.remove('ok'); }, 2500);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
