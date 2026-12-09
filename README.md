@@ -14,7 +14,8 @@ HTML puro: um único `index.html` com CSS e JS embutidos, sem build. Publicado n
 | Cores e fontes | `:root` no `<style>` |
 | Título, descrição, Open Graph | `<head>` (imagem de compartilhamento: `og.png`) |
 
-### Trocar emojis por fotos
-Os espaços com classe `.foto` (prato do dia e cards) estão prontos para receber uma imagem:
-coloque o arquivo numa pasta `fotos/` e troque o emoji por `<img src="fotos/prato.jpg" alt="...">`
-(nos cards, adicione um campo `foto` no array `PRATOS` e use-o no `innerHTML`).
+### Fotos
+As fotos dos pratos ficam em `fotos/` (WebP, 720×720). Para trocar uma foto, substitua o arquivo
+mantendo o mesmo nome, ou mude o campo `foto` do prato nos arrays `SEMANA` / `PRATOS`.
+O card de Massas usa o campo `fotos` (lasanha, canelone e nhoque).
+O logo está em `logo.webp` / `logo.png`.

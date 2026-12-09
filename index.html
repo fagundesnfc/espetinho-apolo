@@ -188,11 +188,12 @@
 
     .semana { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
     .semana li {
-      display: grid; grid-template-columns: 48px 1fr; gap: 12px; align-items: center;
+      display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center;
       background: var(--preto-3); border-radius: 14px; padding: 12px 14px; border: 2px solid transparent;
     }
     .semana li.hoje { border-color: var(--amarelo); }
     .semana .emoji { font-size: 30px; text-align: center; }
+    .semana .emoji img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 2px solid var(--amarelo); margin: 0 auto; }
     .semana .dia { font-weight: 800; color: var(--amarelo); font-size: .8rem; text-transform: uppercase; letter-spacing: 1px; }
     .semana .dia .tag { margin-left: 6px; background: var(--amarelo); color: var(--preto); border-radius: 999px; padding: 1px 8px; font-size: .68rem; }
     .semana .prato { font-weight: 800; font-size: 1.05rem; }
@@ -205,10 +206,15 @@
       background: var(--preto-3); border-radius: var(--raio); overflow: hidden; border: 1px solid #2c2c2c;
     }
     .card .foto { /* espaço reservado para foto do prato */
-      aspect-ratio: 5/2; display: grid; place-items: center; font-size: 52px;
+      aspect-ratio: 4/3; display: grid; place-items: center; font-size: 52px; overflow: hidden;
       background: linear-gradient(135deg, #2b1414, #1a1a1a);
       border-bottom: 3px solid var(--vermelho);
     }
+    .foto img { width: 100%; height: 100%; object-fit: cover; }
+    .destaque .foto { overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .card .foto.trio { grid-template-columns: repeat(3, 1fr); place-items: stretch; gap: 2px; }
+    .trio figure { margin: 0; position: relative; overflow: hidden; }
+    .trio figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 4px 5px; text-align: center; font: 800 .72rem 'Inter', sans-serif; text-transform: uppercase; letter-spacing: .5px; background: linear-gradient(transparent, rgba(0,0,0,.8)); }
     .card .corpo { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .card h3 { margin: 0; font-family: var(--titulo); font-weight: 400; font-size: 1.5rem; text-transform: uppercase; color: var(--amarelo); line-height: 1.05; }
     .card p { margin: 0 0 10px; color: var(--cinza); font-size: .92rem; flex: 1; }
@@ -258,7 +264,6 @@
     /* ---------- Telas maiores ---------- */
     @media (min-width: 640px) {
       .cards { grid-template-columns: repeat(2, 1fr); }
-      .card .foto { aspect-ratio: 16/9; }
       .semana { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
       .semana li { grid-template-columns: 1fr; text-align: center; }
       .rodape { grid-template-columns: repeat(2, 1fr); }
@@ -341,8 +346,7 @@
         <p class="subtitulo">Todo dia um prato diferente, com aquele tempero de casa.</p>
 
         <div class="destaque" id="destaque">
-          <!-- Espaço para foto: troque o emoji por <img src="fotos/prato.jpg" alt="..."> -->
-          <div class="foto" id="destaque-emoji" aria-hidden="true">🍽️</div>
+          <div class="foto" id="destaque-emoji">🍽️</div>
           <div>
             <span class="selo" id="destaque-selo">Hoje</span>
             <h3 id="destaque-nome">Carregando…</h3>
@@ -457,34 +461,35 @@
     (function () {
       var WPP = '5511987315071';
       var PIX = 'plclnegocios@gmail.com';
+      var img = function (src, alt, lazy) { return '<img src="' + src + '" alt="' + alt + '" width="720" height="720"' + (lazy === false ? '' : ' loading="lazy"') + ' decoding="async" />'; };
       var linkWpp = function (msg) { return 'https://wa.me/' + WPP + '?text=' + encodeURIComponent(msg); };
 
       /* ---------- Cardápio da semana (0 = domingo) ---------- */
       var SEMANA = [
         null,
-        { dia: 'Segunda', nome: 'Virado à paulista', emoji: '🥓', desc: 'Arroz, tutu de feijão, bisteca, ovo, banana frita, couve e linguiça' },
-        { dia: 'Terça',   nome: 'Picadinho',         emoji: '🍲', desc: 'Arroz, feijão e salada' },
-        { dia: 'Quarta',  nome: 'Feijoada',          emoji: '🫘', desc: 'A tradicional feijoada da quarta' },
-        { dia: 'Quinta',  nome: 'Macarrão',          emoji: '🍝', desc: 'Com frango assado ou frango ao molho' },
-        { dia: 'Sexta',   nome: 'Peixe',             emoji: '🐟', desc: 'Arroz, feijão, purê e salada' },
+        { dia: 'Segunda', nome: 'Virado à paulista', emoji: '🥓', foto: 'fotos/virado-a-paulista.webp', desc: 'Arroz, tutu de feijão, bisteca, ovo, banana frita, couve e linguiça' },
+        { dia: 'Terça',   nome: 'Picadinho',         emoji: '🍲', foto: 'fotos/picadinho.webp', desc: 'Arroz, feijão e salada' },
+        { dia: 'Quarta',  nome: 'Feijoada',          emoji: '🫘', foto: 'fotos/feijoada.webp', desc: 'A tradicional feijoada da quarta' },
+        { dia: 'Quinta',  nome: 'Macarrão',          emoji: '🍝', foto: 'fotos/frango-assado-ou-ao-molho.webp', desc: 'Com frango assado ou frango ao molho' },
+        { dia: 'Sexta',   nome: 'Peixe',             emoji: '🐟', foto: 'fotos/peixe-com-pure.webp', desc: 'Arroz, feijão, purê e salada' },
         null
       ];
 
-      /* ---------- Refeições (troque o emoji por uma foto quando tiver) ---------- */
+      /* ---------- Refeições (fotos na pasta fotos/) ---------- */
       var PRATOS = [
-        { nome: 'Contra-filé',            emoji: '🥩', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
-        { nome: 'Filé de frango',         emoji: '🍗', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
-        { nome: 'Calabresa',              emoji: '🌭', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
-        { nome: 'Bisteca',                emoji: '🍖', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
-        { nome: 'Peixe',                  emoji: '🐟', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
-        { nome: 'Omelete',                emoji: '🍳', desc: 'Arroz, feijão, batata frita e salada' },
-        { nome: 'À milanesa de carne',    emoji: '🥩', desc: 'Arroz, feijão, batata frita e salada' },
-        { nome: 'À milanesa de frango',   emoji: '🍗', desc: 'Arroz, feijão, batata frita e salada' },
-        { nome: 'À parmegiana de carne',  emoji: '🧀', desc: 'Arroz, feijão, batata frita e salada' },
-        { nome: 'À parmegiana de frango', emoji: '🧀', desc: 'Arroz, feijão, batata frita e salada' },
-        { nome: 'Picanha com fritas',     emoji: '🔥', desc: 'Arroz, feijão, batata frita, salada e farofa' },
-        { nome: 'Picanha com salada',     emoji: '🥗', desc: 'Picanha, salada e farofa' },
-        { nome: 'Massas',                 emoji: '🍝', desc: 'Lasanha, canelone ou nhoque: só a massa ou com arroz' }
+        { nome: 'Contra-filé',            emoji: '🥩', foto: 'fotos/contra-file.webp', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
+        { nome: 'Filé de frango',         emoji: '🍗', foto: 'fotos/file-de-frango.webp', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
+        { nome: 'Calabresa',              emoji: '🌭', foto: 'fotos/calabresa.webp', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
+        { nome: 'Bisteca',                emoji: '🍖', foto: 'fotos/bisteca.webp', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
+        { nome: 'Peixe',                  emoji: '🐟', foto: 'fotos/peixe.webp', desc: 'Arroz, feijão, batata frita, ovo frito e salada' },
+        { nome: 'Omelete',                emoji: '🍳', foto: 'fotos/omelete.webp', desc: 'Arroz, feijão, batata frita e salada' },
+        { nome: 'À milanesa de carne',    emoji: '🥩', foto: 'fotos/milanesa-de-carne.webp', desc: 'Arroz, feijão, batata frita e salada' },
+        { nome: 'À milanesa de frango',   emoji: '🍗', foto: 'fotos/milanesa-de-frango.webp', desc: 'Arroz, feijão, batata frita e salada' },
+        { nome: 'À parmegiana de carne',  emoji: '🧀', foto: 'fotos/parmegiana-de-carne.webp', desc: 'Arroz, feijão, batata frita e salada' },
+        { nome: 'À parmegiana de frango', emoji: '🧀', foto: 'fotos/parmegiana-de-frango.webp', desc: 'Arroz, feijão, batata frita e salada' },
+        { nome: 'Picanha com fritas',     emoji: '🔥', foto: 'fotos/picanha-com-fritas.webp', desc: 'Arroz, feijão, batata frita, salada e farofa' },
+        { nome: 'Picanha com salada',     emoji: '🥗', foto: 'fotos/picanha-com-salada.webp', desc: 'Picanha, salada e farofa' },
+        { nome: 'Massas',                 emoji: '🍝', fotos: [['fotos/lasanha.webp', 'Lasanha'], ['fotos/canelone.webp', 'Canelone'], ['fotos/nhoque.webp', 'Nhoque']], desc: 'Lasanha, canelone ou nhoque: só a massa ou com arroz' }
       ];
 
       /* ---------- Horário de Brasília ---------- */
@@ -520,7 +525,7 @@
         $('destaque-selo').textContent = 'Hoje é ' + prato.dia.toLowerCase();
         $('destaque-nome').textContent = prato.nome;
         $('destaque-desc').textContent = prato.desc;
-        $('destaque-emoji').textContent = prato.emoji;
+        $('destaque-emoji').innerHTML = img(prato.foto, prato.nome + ' – prato do dia', false);
         $('destaque-btn').href = linkWpp('Olá! Vim pelo site e gostaria de pedir o prato do dia: ' + prato.nome);
         $('destaque-btn-texto').textContent = 'Pedir o prato do dia';
       } else if (hoje.dia === 0) {
@@ -535,7 +540,7 @@
         $('destaque-selo').textContent = 'Hoje é sábado';
         $('destaque-nome').textContent = 'Dia de refeição caprichada';
         $('destaque-desc').textContent = 'Sábado não tem prato do dia, mas todas as nossas refeições estão saindo: picanha, parmegiana, contra-filé e muito mais.';
-        $('destaque-emoji').textContent = '🔥';
+        $('destaque-emoji').innerHTML = img('fotos/picanha-com-fritas.webp', 'Picanha com fritas', false);
         $('destaque-btn').href = '#refeicoes';
         $('destaque-btn').removeAttribute('target');
         $('destaque-btn-texto').textContent = 'Ver refeições';
@@ -547,7 +552,7 @@
         var s = SEMANA[i];
         var li = document.createElement('li');
         if (i === hoje.dia) li.className = 'hoje';
-        li.innerHTML = '<div class="emoji" aria-hidden="true">' + s.emoji + '</div>' +
+        li.innerHTML = '<div class="emoji">' + img(s.foto, s.nome) + '</div>' +
           '<div><div class="dia">' + s.dia + (i === hoje.dia ? '<span class="tag">Hoje</span>' : '') + '</div>' +
           '<div class="prato">' + s.nome + '</div><div class="desc">' + s.desc + '</div></div>';
         ul.appendChild(li);
@@ -559,7 +564,7 @@
         var art = document.createElement('article');
         art.className = 'card';
         art.innerHTML =
-          '<div class="foto" aria-hidden="true">' + p.emoji + '</div>' +
+          '<div class="foto' + (p.fotos ? ' trio' : '') + '">' + (p.fotos ? p.fotos.map(function (f) { return '<figure>' + img(f[0], f[1]) + '<figcaption>' + f[1] + '</figcaption></figure>'; }).join('') : img(p.foto, p.nome)) + '</div>' +
           '<div class="corpo"><h3>' + p.nome + '</h3><p>' + p.desc + '</p>' +
           '<a class="btn" target="_blank" rel="noopener" href="' + linkWpp('Olá! Vim pelo site e gostaria de pedir: ' + p.nome) + '">' +
           '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#ico-wpp"/></svg>Pedir no WhatsApp</a></div>';
